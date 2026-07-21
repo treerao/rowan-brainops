@@ -1,10 +1,37 @@
 # OpenAI Model Cost & Properties Comparison
 
-_Last updated: 2026-03-13_
+_Last updated: 2026-07-21_
 
 Reference for selecting cost-effective OpenAI models for OpenClaw agent tasks.
 
-## Model Comparison
+## Current Rowan config (as of 2026-07-21)
+
+| Role | Model | $/M in | $/M out |
+|---|---|---|---|
+| Primary | `openai/gpt-5.6-luna` | $1.00 | $6.00 |
+| Fallback 1 | `openai/gpt-5.6-terra` | $2.50 | $15.00 |
+| Fallback 2 | `anthropic/claude-sonnet-5` | — | — |
+
+The chain escalates in capability *and* cost on failure, and fallback 2 is
+deliberately a different provider so an OpenAI-wide outage does not take out
+every fallback at once. Rationale in
+[`../journal/ops-journal.md`](../journal/ops-journal.md).
+
+> **Alias trap:** the bare `gpt-5.6` alias routes to **Sol**, the $5/$30
+> flagship — 5x Luna. Always name the variant explicitly.
+
+## GPT-5.6 Family (GA 2026-07-09)
+
+| Model | Input $/M | Output $/M | Context | Est. Monthly Cost* | Best For |
+|---|---|---|---|---|---|
+| GPT-5.6 Luna | $1.00 | $6.00 | — | ~$22 | Fastest, cheapest; latency-sensitive and high-volume work where Sol-grade reasoning is overkill |
+| GPT-5.6 Terra | $2.50 | $15.00 | 1M | ~$55 | Balanced everyday workhorse; ~GPT-5.5 performance at half Sol's cost |
+| GPT-5.6 Sol | $5.00 | $30.00 | — | ~$110 | Flagship; deepest reasoning, highest price |
+
+Cached input bills at 10% of standard rates; the Batch API halves everything.
+OpenAI has not published a separate long-context input tier for 5.6.
+
+## Model Comparison (older families, prices as of 2026-03-13)
 
 | Model | Input $/M tokens | Output $/M tokens | Context Window | Est. Monthly Cost* | Best For |
 |---|---|---|---|---|---|
@@ -33,18 +60,20 @@ Reference for selecting cost-effective OpenAI models for OpenClaw agent tasks.
 
 - OpenClaw's system prompt is ~17K tokens; 32K context minimum, 64K+ recommended for production with sub-agents.
 - No native task-based model routing exists in OpenClaw — model switching is manual via `/model <alias>` in chat.
-- Current config uses `gpt-5-mini` as primary with fallbacks to `gpt-5.2-pro`, `gpt-5-mini`, `claude-sonnet-4`, and `gpt-4o-mini`.
-- Available aliases in config: `gpt5-nano`, `gpt4o-mini`, `gpt41-mini`, `gpt5-mini`, `gpt5.2`, `gpt5.2-pro`.
+- Current config: see [Current Rowan config](#current-rowan-config-as-of-2026-07-21) above. Check with `openclaw models status` rather than trusting this file.
+- Fallback chains should span providers. `openclaw security audit` flags same-provider-only chains as `models.weak_tier`.
 
 ## Recommended Strategy
 
-1. **Daily driver**: GPT-5 mini or GPT-5 nano for routine agent tasks.
-2. **Tool-heavy tasks**: Switch to GPT-4.1 mini (`/model gpt41-mini`) when multi-step tool calling needs to be reliable.
-3. **Complex reasoning**: Escalate to GPT-5.2 (`/model gpt5.2`) only when needed.
+1. **Daily driver**: GPT-5.6 Luna — current primary.
+2. **Harder reasoning**: escalate to GPT-5.6 Terra (`/model gpt-5.6-terra`), which is also fallback 1.
+3. **Hardest**: GPT-5.6 Sol, at 5x Luna. Deliberate opt-in only.
 
 ## Sources
 
 - [OpenAI API Pricing](https://openai.com/api/pricing/)
+- [GPT-5.6 Terra — OpenRouter](https://openrouter.ai/openai/gpt-5.6-terra) (5.6 pricing, 2026-07)
+- [GPT-5.6 pricing: Sol, Terra, Luna — eesel AI](https://www.eesel.ai/blog/gpt-5-6-pricing) (5.6 tier positioning, 2026-07)
 - [GPT-4.1 mini - Artificial Analysis](https://artificialanalysis.ai/models/gpt-4-1-mini)
 - [GPT-5 Nano vs GPT-4o mini Comparison (Appaca)](https://www.appaca.ai/resources/llm-comparison/gpt-5-nano-vs-gpt-4o-mini)
 - [GPT-5 Nano vs GPT-4.1 Mini Comparison (Appaca)](https://www.appaca.ai/resources/llm-comparison/gpt-5-nano-vs-gpt-4-1-mini)

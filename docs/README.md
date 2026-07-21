@@ -11,9 +11,12 @@
 - [`plans/brain-boundary-and-backup-model.md`](./plans/brain-boundary-and-backup-model.md)
 
 ## Journal
-- [`journal/migration-journal.md`](./journal/migration-journal.md)
+- [`journal/ops-journal.md`](./journal/ops-journal.md) — post-migration ops decisions (current)
+- [`journal/migration-journal.md`](./journal/migration-journal.md) — Feb 2026 migration (closed at baseline)
 
 ## Runbooks
+- [`runbooks/openclaw-upgrade.md`](./runbooks/openclaw-upgrade.md)
+- [`runbooks/mino-net-port-exhaustion.md`](./runbooks/mino-net-port-exhaustion.md)
 - [`runbooks/current-deployment-guide-2026-02-22.md`](./runbooks/current-deployment-guide-2026-02-22.md)
 - [`runbooks/single-instance-deploy.md`](./runbooks/single-instance-deploy.md)
 - [`runbooks/slack-setup-guide.md`](./runbooks/slack-setup-guide.md)
@@ -29,6 +32,9 @@
 
 ## Reference
 - [`architecture.md`](./architecture.md)
+- [`reference/model-cost-comparison.md`](./reference/model-cost-comparison.md)
+- [`reference/restart-agent-sidecar.md`](./reference/restart-agent-sidecar.md)
+- [`reference/browser-profiles-cdp.md`](./reference/browser-profiles-cdp.md)
 - [`reference/sources.md`](./reference/sources.md)
 - [`reference/research-user-hosting-patterns-2026-02-22.md`](./reference/research-user-hosting-patterns-2026-02-22.md)
 - [`reference/rowan-workspace-profile-2026-02-22.md`](./reference/rowan-workspace-profile-2026-02-22.md)
