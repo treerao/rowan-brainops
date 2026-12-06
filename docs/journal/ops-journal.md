@@ -117,6 +117,18 @@ Unrelated to the stack, both needing manual attention after the reboot:
 Tailscale required a restart, and the CDP browser profiles had to be relaunched.
 Worth folding into a host-reboot checklist if it recurs.
 
+### 2026-12-06 — OpenClaw retired; this repo closes
+- Context: rowan-apps RA-33 retired OpenClaw. Backup taken 2026-11-25; the X
+  and LinkedIn Chromes moved to launchd agents from rowan-apps, profiles under
+  `~/rowan-browser/`; the stack was stopped 2026-11-26 and removed 2026-12-04.
+- Decision: rowan-apps carries mino's host ops. `scripts/diagnose-mino-net.sh`
+  and the port-exhaustion lessons moved to `packages/pipelines/ops/`; the
+  browser launchers to `packages/pipelines/ops/browser/`. Slack stays for
+  pipeline alerts through the Rowan app's bot token.
+- Follow-ups: the operator revokes the gateway token, the Slack app-level
+  token, the Brave key, the tunnel and its DNS record (RA-33 step 8). The open
+  items below lapse with the stack.
+
 ## Open items
 
 Carried forward, none blocking:

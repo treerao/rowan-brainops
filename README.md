@@ -1,5 +1,11 @@
 # rowan-brainops
 
+**Retired 2026-12-06.** OpenClaw is gone from mino (rowan-apps RA-33): stopped
+2026-11-26, removed 2026-12-04. mino's host operations now live in
+[rowan-apps](https://github.com/treerao/rowan-apps): the Chrome launchd agents
+and network triage under `packages/pipelines/ops/`. This repo is kept as the
+record of the OpenClaw deployment; nothing here is run.
+
 Operational playbook and deployment baseline for running Rowan on a containerized OpenClaw host.
 
 ## What is implemented now

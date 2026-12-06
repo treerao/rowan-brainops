@@ -2,6 +2,9 @@
 
 Notable changes to this personal operations playbook.
 
+## 2026-12-06 — retired
+- OpenClaw removed from mino (rowan-apps RA-33). Host ops moved to rowan-apps `packages/pipelines/ops/`; this repo is kept as history.
+
 ## [Unreleased]
 ### Added
 - Baseline runbooks and runtime templates for migrating OpenClaw from user-session execution to containerized hosting on Mac mini.

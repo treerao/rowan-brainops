@@ -2,6 +2,7 @@
 
 **Date investigated:** 2026-05-25 · **Onset:** 2026-05-17 09:00 PST · **Host:** mino (Mac mini, macOS, 69-day uptime)
 **Companion script:** [`scripts/diagnose-mino-net.sh`](../../scripts/diagnose-mino-net.sh)
+**Current version:** rowan-apps `packages/pipelines/ops/` (README and `net/diagnose-mino-net.sh`), since 2026-12-06.
 
 ---
 
